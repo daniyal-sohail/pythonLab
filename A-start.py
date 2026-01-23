@@ -1,49 +1,42 @@
-def a_star(start, goal, tree, h, nodes, edge_costs):
+def a_star(start, goal, graph, h):
     visited = set()
-    g = [float('inf')] * len(nodes)
+    g = {node: float('inf') for node in graph}
     g[start] = 0
     current = start
-    visited.add(current)
 
     print("A* Path:", end=" ")
-    print(nodes[current], end=" ")
+    print(current, end=" ")
 
     while current != goal:
-        # find unvisited neighbors
-        neighbors = [i for i, connected in enumerate(tree[current]) if connected and i not in visited]
+        visited.add(current)
+
+        neighbors = [(neighbor, cost) for neighbor, cost in graph[current].items() if neighbor not in visited]
         if not neighbors:
             print("\nNo path found!")
             return
 
         # pick neighbor with smallest f = g + h
-        next_node = min(neighbors, key=lambda x: g[current] + edge_costs[current][x] + h[x])
-        g[next_node] = g[current] + edge_costs[current][next_node]
+        next_node, cost = min(neighbors, key=lambda x: g[current] + x[1] + h[x[0]])
+        g[next_node] = g[current] + cost
         current = next_node
-        visited.add(current)
-        print(nodes[current], end=" ")
+        print(current, end=" ")
 
     print()
 
 
 def main():
-    nodes = ['A', 'B', 'C', 'D']
-    tree = [
-        [0, 1, 1, 0],
-        [1, 0, 0, 1],
-        [1, 0, 0, 1],
-        [0, 1, 1, 0]
-    ]
-    h = [7, 4, 3, 0]  # heuristic to goal D
-    edge_costs = [
-        [0, 2, 3, float('inf')],
-        [2, 0, float('inf'), 4],
-        [3, float('inf'), 0, 4],
-        [float('inf'), 4, 4, 0]
-    ]
-    start = 0
-    goal = 3
+    # Graph with neighbors and their costs
+    graph = {
+        'A': {'B': 2, 'C': 3},
+        'B': {'A': 2, 'D': 4},
+        'C': {'A': 3, 'D': 4},
+        'D': {'B': 4, 'C': 4}
+    }
 
-    a_star(start, goal, tree, h, nodes, edge_costs)
+    # Heuristic to goal 'D'
+    h = {'A': 7, 'B': 4, 'C': 3, 'D': 0}
+
+    a_star('A', 'D', graph, h)
 
 
 if __name__ == "__main__":
