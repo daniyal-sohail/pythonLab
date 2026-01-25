@@ -8,9 +8,10 @@ for i in range(10):
         y = int(x, 2)
         decimal_values.append(y)
     
-    #print(decimal_values)
+    print(decimal_values)
     
-    
+
+
     fitness_values = []
     for x in decimal_values:
         raw_fitness = (x / 63) * 2 - 1
