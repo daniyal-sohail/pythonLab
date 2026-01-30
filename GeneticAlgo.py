@@ -9,6 +9,7 @@ for i in range(10):
         decimal_values.append(y)
     
     print(decimal_values)
+    print(decimal_values)
     
 
 
